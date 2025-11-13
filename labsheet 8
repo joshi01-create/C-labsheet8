@@ -1,0 +1,150 @@
+bool isPrime(int num) {
+    if (num <= 1) return false;
+    for (int i = 2; i <= sqrt(num); ++i)
+        if (num % i == 0) return false;
+    return true;
+}
+
+void printFibonacci(int n) {
+    int a = 0, b = 1, c;
+    for (int i = 0; i < n; ++i) {
+        std::cout << a << " ";
+        c = a + b;
+        a = b;
+        b = c;
+    }
+}
+
+void bubbleSort(int arr[], int n) {
+    for (int i = 0; i < n - 1; ++i)
+        for (int j = 0; j < n - i - 1; ++j)
+            if (arr[j] > arr[j + 1])
+                std::swap(arr[j], arr[j + 1]);
+}
+
+void copyString(char* dest, const char* src) {
+    while (*src) {
+        *dest = *src;
+        ++dest;
+        ++src;
+    }
+    *dest = '\0';
+}
+
+int countWords(const std::string& str) {
+    int count = 0;
+    std::istringstream iss(str);
+    std::string word;
+    while (iss >> word) ++count;
+    return count;
+}
+
+int binarySearch(int arr[], int n, int key) {
+    int low = 0, high = n - 1;
+    while (low <= high) {
+        int mid = (low + high) / 2;
+        if (arr[mid] == key) return mid;
+        else if (arr[mid] < key) low = mid + 1;
+        else high = mid - 1;
+    }
+    return -1;
+}
+
+void sumMatrix(int A[][3], int B[][3], int result[][3], int rows, int cols) {
+    for (int i = 0; i < rows; ++i)
+        for (int j = 0; j < cols; ++j)
+            result[i][j] = A[i][j] + B[i][j];
+}
+
+int diagonalSum(int matrix[][3], int size) {
+    int sum = 0;
+    for (int i = 0; i < size; ++i)
+        sum += matrix[i][i];
+    return sum;
+}
+
+void swap(int& a, int& b) {
+    int temp = a;
+    a = b;
+    b = temp;
+}
+
+class Student {
+    std::string name;
+    int roll_no;
+    float marks;
+public:
+    void input() {
+        std::cin >> name >> roll_no >> marks;
+    }
+    void display() {
+        std::cout << name << " " << roll_no << " " << marks << std::endl;
+    }
+};
+
+class Car {
+public:
+    std::string brand;
+    float price;
+    void display() {
+        std::cout << brand << " - " << price << std::endl;
+    }
+};
+
+int main() {
+    Car c1 = {"Toyota", 15000}, c2 = {"Honda", 18000};
+    c1.display();
+    c2.display();
+}
+
+class BankAccount {
+private:
+    double balance;
+public:
+    BankAccount() : balance(0) {}
+    void deposit(double amount) { balance += amount; }
+    void withdraw(double amount) {
+        if (amount <= balance) balance -= amount;
+    }
+    void showBalance() { std::cout << "Balance: " << balance << std::endl; }
+};
+
+class Person {
+public:
+    std::string name;
+    int age;
+};
+
+class Student : public Person {
+public:
+    float marks;
+    void display() {
+        std::cout << name << " " << age << " " << marks << std::endl;
+    }
+};
+
+class Calculator {
+public:
+    int add(int a, int b) { return a + b; }
+    double add(double a, double b) { return a + b; }
+};
+
+class Shape {
+public:
+    virtual double area() = 0;
+};
+
+class Circle : public Shape {
+    double radius;
+public:
+    Circle(double r) : radius(r) {}
+    double area() override { return 3.14159 * radius * radius; }
+};
+
+class Rectangle : public Shape {
+    double length, width;
+public:
+    Rectangle(double l, double w) : length(l), width(w) {}
+    double area() override { return length * width; }
+};
+
